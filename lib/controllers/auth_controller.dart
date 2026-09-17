@@ -223,6 +223,51 @@ class AuthController extends GetxController {
     nameController.clear();
   }
 
+  /// Signs in through Apple's native authorization sheet and exchanges the
+  /// resulting credential with Firebase Authentication.
+  Future<UserCredential?> appleSignIn() async {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
+      _showAuthError('Sign in with Apple is available on iPhone.');
+      return null;
+    }
+
+    try {
+      isSocialloading(true);
+      debugPrint('Starting Apple sign-in.');
+      final provider = AppleAuthProvider()
+        ..addScope('email')
+        ..addScope('name');
+      final userCredential =
+          await FirebaseAuth.instance.signInWithProvider(provider);
+      final user = userCredential.user;
+      if (user == null) {
+        throw FirebaseAuthException(
+          code: 'null-user',
+          message: 'Apple did not return a user account.',
+        );
+      }
+
+      await _saveUserDetailsToFirestore(user);
+      uid.value = user.uid;
+      debugPrint('Apple sign-in completed for uid=${user.uid}.');
+      return userCredential;
+    } on FirebaseAuthException catch (error, stackTrace) {
+      if (_isSignInCancellation(error.code)) {
+        debugPrint('Apple sign-in cancelled by user.');
+        return null;
+      }
+      _logAuthFailure('Apple sign-in', error, stackTrace);
+      _showAuthError(_messageForAuthError(error));
+      return null;
+    } catch (error, stackTrace) {
+      _logAuthFailure('Apple sign-in', error, stackTrace);
+      _showAuthError('Apple sign-in could not be completed. Please try again.');
+      return null;
+    } finally {
+      isSocialloading(false);
+    }
+  }
+
   Future<void> _saveUserDetailsToFirestore(User user) async {
     try {
       final userDoc =
@@ -409,6 +454,15 @@ class AuthController extends GetxController {
       default:
         return error.message ?? 'Authentication failed. Please try again.';
     }
+  }
+
+  bool _isSignInCancellation(String code) {
+    return const {
+      'canceled',
+      'cancelled',
+      'user-cancelled',
+      'web-context-cancelled',
+    }.contains(code.toLowerCase());
   }
 
   void _logAuthFailure(String operation, Object error, StackTrace stackTrace) {

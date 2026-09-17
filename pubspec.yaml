@@ -1,7 +1,7 @@
 name: arise_and_shine
 description: "A new Flutter project."
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
-version: 2.2.2+34
+version: 2.2.2+35
 
 environment:
   sdk: ^3.5.2
@@ -33,6 +33,7 @@ dependencies:
   firebase_core: ^3.12.1
   webview_flutter: ^4.10.0
   google_sign_in: ^6.2.2
+  sign_in_with_apple: ^7.0.1
   firebase_storage: ^12.4.4
   intl_phone_number_input: ^0.7.4
   share_plus: ^10.1.3
