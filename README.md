@@ -1,16 +1,50 @@
-# arise_and_shine
+# Arise and Shine
 
-A new Flutter project.
+A cross-platform ministry mobile application built with Flutter and Firebase.
 
-## Getting Started
+Arise and Shine brings sermons, testimonies, radio, events, prayer features and ministry resources into one mobile experience for Android and iOS.
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- Video sermons
+- Audio sermons and playback
+- Testimonies
+- Ministry radio
+- Events
+- Prayer requests
+- Bookstore and ministry resources
+- User authentication
+- Push notifications
+- Social and media links
+- Firebase-powered content
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Technology
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter
+- Dart
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Storage
+- Firebase Cloud Messaging
+- GetX
+- just_audio
+- audioplayers
+- Google Sign-In
+- Sign in with Apple
+
+## Platforms
+
+- Android
+- iOS
+
+## Development
+
+Install dependencies with `flutter pub get`.
+
+Run the application with `flutter run`.
+
+A configured Firebase project is required for authentication, Firestore, storage and notifications.
+
+## Project Status
+
+Arise and Shine is an actively developed mobile application with production Android and iOS targets.
