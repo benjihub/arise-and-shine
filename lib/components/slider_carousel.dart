@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:arise_and_shine/components/dot_indicators.dart';
+import 'package:arise_and_shine/controllers/ministry_controller.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class SliderCarousel extends StatefulWidget {
   const SliderCarousel({super.key});
@@ -15,8 +18,8 @@ class _SliderCarouselState extends State<SliderCarousel> {
   final CarouselSliderController _carouselController =
       CarouselSliderController();
 
-  // Local slider images
-  final List<String> sliderImages = [
+  // Used while Firebase images are loading or when the collection is empty.
+  final List<String> fallbackSliderImages = [
     'assets/images/slider1.jpg',
     'assets/images/slider2.jpg',
     'assets/images/slider3.jpg',
@@ -55,12 +58,40 @@ class _SliderCarouselState extends State<SliderCarousel> {
 
   @override
   Widget build(BuildContext context) {
+    final ministryController = Get.find<MinistryController>();
+
+    return Obx(() {
+      final firebaseImages = ministryController.imageUrls
+          .map((url) => url.trim())
+          .where((url) => url.isNotEmpty)
+          .toList();
+      final sliderImages = firebaseImages.isNotEmpty
+          ? firebaseImages
+          : fallbackSliderImages;
+      final activeIndex = _selectedIndex < sliderImages.length
+          ? _selectedIndex
+          : 0;
+
+      return _buildCarousel(context, sliderImages, activeIndex);
+    });
+  }
+
+  Widget _buildCarousel(
+    BuildContext context,
+    List<String> sliderImages,
+    int activeIndex,
+  ) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Calculate height as approximately 40% of screen height
+        // Keep the banner close to square so uploaded poster artwork is not
+        // cropped. The square local slider assets use the same proportions.
         final double screenHeight = MediaQuery.of(context).size.height;
         final double statusBarHeight = MediaQuery.of(context).padding.top;
-        final double carouselHeight = (screenHeight - statusBarHeight) * 0.4;
+        final double maxCarouselHeight =
+            (screenHeight - statusBarHeight) * 0.55;
+        final double carouselHeight = constraints.maxWidth < maxCarouselHeight
+            ? constraints.maxWidth
+            : maxCarouselHeight;
 
         return SizedBox(
           height: carouselHeight,
@@ -136,7 +167,7 @@ class _SliderCarouselState extends State<SliderCarousel> {
                       return Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         child: DotIndicator(
-                          isActive: index == _selectedIndex,
+                          isActive: index == activeIndex,
                           activeColor: Colors.white,
                           inActiveColor: Colors.white.withValues(alpha: 0.4),
                         ),
@@ -153,17 +184,37 @@ class _SliderCarouselState extends State<SliderCarousel> {
   }
 
   Widget _buildSlideItem(String imagePath) {
-    // Use FittedBox to prevent cropping while maintaining aspect ratio
-    // This ensures full image visibility without distortion
+    final isRemoteImage = imagePath.startsWith('http://') ||
+        imagePath.startsWith('https://');
+
     return Container(
-      color: Colors.black, // Background for letterboxing if needed
+      color: Colors.black,
       child: Center(
-        child: Image.asset(
-          imagePath,
-          fit: BoxFit.contain, // Shows full image, may add letterboxing
-          width: double.infinity,
-          height: double.infinity,
-        ),
+        child: isRemoteImage
+            ? CachedNetworkImage(
+                imageUrl: imagePath,
+                // Preserve the complete uploaded artwork. Cropping posters
+                // with BoxFit.cover can hide the title or bottom details.
+                fit: BoxFit.contain,
+                width: double.infinity,
+                height: double.infinity,
+                placeholder: (context, url) => const Center(
+                  child: CircularProgressIndicator(color: Colors.white),
+                ),
+                errorWidget: (context, url, error) => const Center(
+                  child: Icon(
+                    Icons.broken_image_outlined,
+                    color: Colors.white70,
+                    size: 42,
+                  ),
+                ),
+              )
+            : Image.asset(
+                imagePath,
+                fit: BoxFit.contain,
+                width: double.infinity,
+                height: double.infinity,
+              ),
       ),
     );
   }

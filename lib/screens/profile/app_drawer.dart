@@ -17,6 +17,7 @@ import 'package:arise_and_shine/widgets/delete_user.dart';
 import 'package:arise_and_shine/widgets/logout_dialog.dart';
 import 'package:arise_and_shine/widgets/our_button.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -100,16 +101,17 @@ class AppDrawer extends StatelessWidget {
             ),
             const Divider(height: 1),
 
-            ProfileMenuListTile(
-              text: "give".tr,
-              svgSrc: "assets/icons/give.svg",
-              press: () {
-                launchUrl(
-                  Uri.parse('https://flutterwave.com/donate/uaqazpxgxebr'),
-                  mode: LaunchMode.inAppWebView,
-                );
-              },
-            ),
+            if (defaultTargetPlatform != TargetPlatform.iOS)
+              ProfileMenuListTile(
+                text: "give".tr,
+                svgSrc: "assets/icons/give.svg",
+                press: () {
+                  launchUrl(
+                    Uri.parse('https://flutterwave.com/donate/uaqazpxgxebr'),
+                    mode: LaunchMode.inAppWebView,
+                  );
+                },
+              ),
 
             ProfileMenuListTile(
               text: "payer_request".tr,
@@ -194,7 +196,7 @@ class AppDrawer extends StatelessWidget {
             ),
 
             Visibility(
-              visible: profileController.userDetails['name'] != null,
+              visible: FirebaseAuth.instance.currentUser != null,
               child: ProfileMenuListTile(
                 text: "delete_profile".tr,
                 svgSrc: "assets/icons/Delete.svg",

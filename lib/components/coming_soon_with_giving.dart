@@ -1,5 +1,6 @@
 import 'package:arise_and_shine/constants/constants.dart';
 import 'package:arise_and_shine/screens/giving/giving_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,19 +11,21 @@ class ComingSoonWithGiving extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: primaryColor,
-        onPressed: () {
-          Get.to(
-            () => const GivingScreen(),
-            transition: Transition.fadeIn,
-          );
-        },
-        child: const Icon(
-          Icons.volunteer_activism,
-          color: whiteColor,
-        ),
-      ),
+      floatingActionButton: defaultTargetPlatform == TargetPlatform.iOS
+          ? null
+          : FloatingActionButton(
+              backgroundColor: primaryColor,
+              onPressed: () {
+                Get.to(
+                  () => const GivingScreen(),
+                  transition: Transition.fadeIn,
+                );
+              },
+              child: const Icon(
+                Icons.volunteer_activism,
+                color: whiteColor,
+              ),
+            ),
       appBar: AppBar(
         title: title.text.make(),
         centerTitle: true,

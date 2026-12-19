@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class LiveServiceScreen extends StatefulWidget {
-  const LiveServiceScreen({super.key});
+  const LiveServiceScreen({super.key, this.streamUrl});
+
+  final String? streamUrl;
 
   @override
   State<LiveServiceScreen> createState() => _LiveServiceScreenState();
@@ -14,8 +16,15 @@ class _LiveServiceScreenState extends State<LiveServiceScreen> {
   bool isLoading = true;
   bool hasError = false;
   int _pageProgress = 0;
-  static const String _liveServiceUrl =
+  static const String _defaultLiveServiceUrl =
       'https://ariseandshineministry.online.church';
+
+  String get _liveServiceUrl {
+    final configuredUrl = widget.streamUrl?.trim();
+    return configuredUrl == null || configuredUrl.isEmpty
+        ? _defaultLiveServiceUrl
+        : configuredUrl;
+  }
 
   @override
   void initState() {

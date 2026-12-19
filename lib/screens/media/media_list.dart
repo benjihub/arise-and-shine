@@ -5,7 +5,9 @@ import 'package:arise_and_shine/screens/live_tv/live_tv.dart';
 import 'package:arise_and_shine/screens/home/radio/radio_screen.dart';
 import 'package:arise_and_shine/screens/live_tv/live_service.dart';
 import 'package:arise_and_shine/screens/media/gallery_screen.dart';
+import 'package:arise_and_shine/screens/media/announcements_screen.dart';
 import 'package:arise_and_shine/widgets/social_dialog.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -46,6 +48,10 @@ class MediaListScreen extends StatelessWidget {
               SliverToBoxAdapter(
                   child: mediaCard(Icons.photo, "gallery".tr,
                       () => Get.to(() => const GalleryScreen()))),
+              if (defaultTargetPlatform != TargetPlatform.iOS)
+                SliverToBoxAdapter(
+                    child: mediaCard(Icons.campaign, "Announcements",
+                        () => Get.to(() => const AnnouncementsScreen()))),
               SliverToBoxAdapter(
                   child: mediaCard(Icons.play_circle_fill, "YouTube", () {
                 showSocialDialog(context,

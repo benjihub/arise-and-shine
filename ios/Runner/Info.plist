@@ -42,23 +42,6 @@
 		</array>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
-		<key>NSAppTransportSecurity</key>
-		<dict>
-			<key>NSExceptionDomains</key>
-			<dict>
-				<key>102.215.151.168</key>
-				<dict>
-					<key>NSIncludesSubdomains</key>
-					<true/>
-					<key>NSExceptionAllowsInsecureHTTPLoads</key>
-					<true/>
-					<key>NSExceptionRequiresForwardSecrecy</key>
-					<false/>
-				</dict>
-			</dict>
-		</dict>
-		<key>NSMicrophoneUsageDescription</key>
-		<string>Microphone access is required by a third-party library used in the app.</string>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>UILaunchStoryboardName</key>

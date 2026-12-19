@@ -69,13 +69,13 @@ class BookstoreScreen extends StatelessWidget {
               itemBuilder: (context, index) {
                 final bookData = books[index].data() as Map<String, dynamic>;
                 final bookTitle = bookData['title'] ?? 'Untitled';
-                final bookCover =
-                    bookData['coverUrl'] ?? 'https://via.placeholder.com/150';
+                final rawBookCover = bookData['coverUrl'];
+                final bookCover = rawBookCover is String
+                    ? rawBookCover.trim()
+                    : '';
                 // final bookPrice = bookData['price'] ?? 'Free';
 
-                return GestureDetector(
-                  onTap: () {},
-                  child: Container(
+                return Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
                       color: Theme.of(context)
@@ -102,10 +102,15 @@ class BookstoreScreen extends StatelessWidget {
                             child: SizedBox(
                               height: itemHeight * 0.75,
                               width: double.infinity,
-                              child: NetworkImageWithLoader(
-                                bookCover,
-                                fit: BoxFit.cover,
-                              ),
+                              child: bookCover.isEmpty
+                                  ? Image.asset(
+                                      'assets/images/bookstore.jpg',
+                                      fit: BoxFit.cover,
+                                    )
+                                  : NetworkImageWithLoader(
+                                      bookCover,
+                                      fit: BoxFit.cover,
+                                    ),
                             ),
                           ),
                         ),
@@ -140,7 +145,6 @@ class BookstoreScreen extends StatelessWidget {
                         // ),
                       ],
                     ),
-                  ),
                 );
               },
             ),

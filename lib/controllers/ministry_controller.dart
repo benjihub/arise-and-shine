@@ -1,5 +1,6 @@
 import 'package:arise_and_shine/constants/constants.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -28,7 +29,7 @@ class MinistryController extends GetxController {
 
   var isloading = false.obs;
 
-  RxList imageUrls = [].obs;
+  RxList<String> imageUrls = <String>[].obs;
 
   RxMap socialsList = {}.obs;
 
@@ -75,10 +76,16 @@ class MinistryController extends GetxController {
     try {
       final snapshot =
           await FirebaseFirestore.instance.collection('slider_images').get();
-      final urls =
-          snapshot.docs.map((doc) => doc['imageUrl'] as String).toList();
+      final urls = snapshot.docs
+          .map((doc) {
+            final data = doc.data();
+            final value = data['imageUrl'] ?? data['image_url'];
+            return value is String ? value.trim() : '';
+          })
+          .where((url) => url.isNotEmpty)
+          .toList();
 
-      imageUrls.value = urls;
+      imageUrls.assignAll(urls);
     } catch (e) {
       if (kDebugMode) {
         print("Error fetching images: $e");
@@ -211,6 +218,23 @@ class MinistryController extends GetxController {
       };
 
       await _firestore.collection('prayer_requests').add(formData);
+
+      // Track only the successful submission and a non-sensitive count.
+      // Never send prayer text, names, phone numbers, or locations to Analytics.
+      final submittedRequestCount =
+          prayerRequest.where((request) => request.trim().isNotEmpty).length;
+      try {
+        await FirebaseAnalytics.instance.logEvent(
+          name: 'prayer_request_submitted',
+          parameters: {
+            'request_count': submittedRequestCount,
+          },
+        );
+      } catch (analyticsError) {
+        // The Firestore submission succeeded; analytics failure must not make
+        // the user see a false submission error.
+        debugPrint('Prayer request analytics failed: $analyticsError');
+      }
 
       isloading(false);
 

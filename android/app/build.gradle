@@ -19,7 +19,7 @@ if (keyPropertiesFile.exists()) {
 android {
     namespace = "com.indexhosting.arise_and_shine"
     compileSdk = 36
-    ndkVersion = "27.0.12077973"
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
@@ -63,7 +63,7 @@ android {
             ndk {
                 debugSymbolLevel 'FULL' // Options: { NONE, SYMBOL_TABLE, FULL }
             }
-            proguardFiles getDefaultProguardFile('proguard-android.txt'),'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'proguard-rules.pro'
         }
     }
 }

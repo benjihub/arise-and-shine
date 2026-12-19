@@ -4,6 +4,7 @@ import 'package:arise_and_shine/controllers/home_controller.dart';
 import 'package:arise_and_shine/controllers/ministry_controller.dart';
 import 'package:arise_and_shine/controllers/profile_controller.dart';
 import 'package:arise_and_shine/widgets/our_button.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -42,6 +43,29 @@ class _GivingScreenState extends State<GivingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text('Unavailable'),
+          centerTitle: true,
+        ),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'This feature is not available in this version.',
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
     List<String> categories = (ministryController.settings['donation']
             ?['donation_type'] as List<dynamic>)
         .map((item) => item.toString())

@@ -3,6 +3,7 @@ import 'package:arise_and_shine/controllers/auth_controller.dart';
 import 'package:arise_and_shine/controllers/profile_controller.dart';
 import 'package:arise_and_shine/entry_point.dart';
 import 'package:arise_and_shine/screens/onbording/onboarding_screen.dart';
+import 'package:arise_and_shine/services/notification_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -72,6 +73,7 @@ class _SplashScreenState extends State<SplashScreen>
                 transition: Transition.fadeIn,
                 duration: const Duration(milliseconds: 200),
               );
+              NotificationService.markNavigationReady();
             }
           },
         );

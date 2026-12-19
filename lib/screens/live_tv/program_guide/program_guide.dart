@@ -2,6 +2,7 @@ import 'package:arise_and_shine/components/top_home_button.dart';
 import 'package:arise_and_shine/constants/constants.dart';
 import 'package:arise_and_shine/widgets/loading_indicator.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -46,20 +47,21 @@ class _ProgramLineupState extends State<ProgramLineup>
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             const Text("Program Lineup", style: TextStyle(color: Colors.white)),
-            topHomeButton(
-              color: lightGreyColor,
-              textColor: whiteColor,
-              buttonWidth: 0.26 * context.screenWidth,
-              context: context,
-              icon: Icons.volunteer_activism,
-              title: "give".tr,
-              onPress: () {
-                launchUrl(
-                  Uri.parse('https://flutterwave.com/donate/uaqazpxgxebr'),
-                  mode: LaunchMode.inAppWebView,
-                );
-              },
-            ),
+            if (defaultTargetPlatform != TargetPlatform.iOS)
+              topHomeButton(
+                color: lightGreyColor,
+                textColor: whiteColor,
+                buttonWidth: 0.26 * context.screenWidth,
+                context: context,
+                icon: Icons.volunteer_activism,
+                title: "give".tr,
+                onPress: () {
+                  launchUrl(
+                    Uri.parse('https://flutterwave.com/donate/uaqazpxgxebr'),
+                    mode: LaunchMode.inAppWebView,
+                  );
+                },
+              ),
           ],
         ),
         backgroundColor: darkGreyColor,

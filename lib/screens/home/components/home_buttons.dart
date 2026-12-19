@@ -4,6 +4,7 @@ import 'package:arise_and_shine/screens/charity/charity_screen.dart';
 import 'package:arise_and_shine/screens/home/events/events.dart';
 import 'package:arise_and_shine/screens/profile/bookstore/bookstore.dart';
 import 'package:arise_and_shine/screens/sermons/sermons_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -51,20 +52,22 @@ class HomeButtons extends StatelessWidget {
                   );
                 },
               ),
-              const SizedBox(width: defaultPadding),
-              CardButtonWithTitle(
-                iconWidget:
-                    Image.asset("assets/images/charity.jpg", fit: BoxFit.cover),
-                subtitle: "charity_subtitle".tr,
-                title: "charity".tr,
-                press: () {
-                  Get.to(
-                    () => const CharityScreen(),
-                    transition: Transition.fadeIn,
-                  );
-                },
-              ),
-              const SizedBox(width: defaultPadding),
+              if (defaultTargetPlatform != TargetPlatform.iOS) ...[
+                const SizedBox(width: defaultPadding),
+                CardButtonWithTitle(
+                  iconWidget: Image.asset("assets/images/charity.jpg",
+                      fit: BoxFit.cover),
+                  subtitle: "charity_subtitle".tr,
+                  title: "charity".tr,
+                  press: () {
+                    Get.to(
+                      () => const CharityScreen(),
+                      transition: Transition.fadeIn,
+                    );
+                  },
+                ),
+                const SizedBox(width: defaultPadding),
+              ],
               CardButtonWithTitle(
                 iconWidget: Image.asset("assets/images/bookstore.jpg",
                     fit: BoxFit.cover),

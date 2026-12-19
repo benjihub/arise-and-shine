@@ -3,6 +3,7 @@ import 'package:arise_and_shine/screens/profile/customer_support/chat.dart';
 import 'package:arise_and_shine/screens/profile/customer_support/contact_us.dart';
 import 'package:arise_and_shine/screens/profile/customer_support/faq.dart';
 import 'package:arise_and_shine/widgets/our_button.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -42,28 +43,30 @@ class CustomerSupportScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(12.0),
                 child: Column(
                   children: [
-                    ourButton(
-                        title: 'chat'.tr,
-                        onPress: () {
-                          Get.to(
-                            () => const ChatScreen(),
-                            transition: Transition.fadeIn,
-                          );
-                        },
-                        color: primaryColor,
-                        textColor: whiteColor),
-                    const SizedBox(height: 16),
-                    ourButton(
-                        title: 'FAQ',
-                        onPress: () {
-                          Get.to(
-                            () => const FAQScreen(),
-                            transition: Transition.fadeIn,
-                          );
-                        },
-                        color: primaryColor,
-                        textColor: whiteColor),
-                    const SizedBox(height: 16),
+                    if (defaultTargetPlatform != TargetPlatform.iOS) ...[
+                      ourButton(
+                          title: 'chat'.tr,
+                          onPress: () {
+                            Get.to(
+                              () => const ChatScreen(),
+                              transition: Transition.fadeIn,
+                            );
+                          },
+                          color: primaryColor,
+                          textColor: whiteColor),
+                      const SizedBox(height: 16),
+                      ourButton(
+                          title: 'FAQ',
+                          onPress: () {
+                            Get.to(
+                              () => const FAQScreen(),
+                              transition: Transition.fadeIn,
+                            );
+                          },
+                          color: primaryColor,
+                          textColor: whiteColor),
+                      const SizedBox(height: 16),
+                    ],
                     ourButton(
                         title: 'contact_us'.tr,
                         onPress: () {

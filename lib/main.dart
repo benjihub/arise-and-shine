@@ -1,9 +1,10 @@
 import 'package:arise_and_shine/controllers/home_controller.dart';
 import 'package:arise_and_shine/firebase_options.dart';
 import 'package:arise_and_shine/screens/onbording/splash_screen.dart';
+import 'package:arise_and_shine/services/notification_service.dart';
 import 'package:arise_and_shine/theme/app_theme.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'translations/translations.dart';
@@ -18,14 +19,20 @@ void main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
+    try {
+      await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
+    } catch (analyticsError) {
+      // Analytics must not prevent the app from starting.
+      debugPrint('Firebase Analytics setup failed: $analyticsError');
+    }
     debugPrint('Firebase initialized successfully.');
 
-    // Notification permission must never prevent authentication or app launch.
-    await FirebaseMessaging.instance.requestPermission(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
+    // Notification setup must never prevent authentication or app launch.
+    try {
+      await NotificationService.initialize();
+    } catch (notificationError) {
+      debugPrint('Notification setup failed: $notificationError');
+    }
   } catch (error, stackTrace) {
     debugPrint('Firebase startup failed: $error');
     debugPrintStack(stackTrace: stackTrace);

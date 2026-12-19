@@ -10,6 +10,7 @@ import 'package:arise_and_shine/screens/home/recent_sermons/recent_sermons.dart'
 import 'package:arise_and_shine/screens/home/recent_testimonies/recent_testimonies.dart';
 import 'package:arise_and_shine/screens/home/testmonies/testmonies_screen.dart';
 import 'package:arise_and_shine/screens/sermons/sermons_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
@@ -32,6 +33,7 @@ class HomeScreen extends StatelessWidget {
           await sermonsController.fetchVideoSermons();
           await sermonsController.fetchVideoTestimonies();
           await sermonsController.fetchAudioTestimonies();
+          await ministryController.fetchSliderImages();
           await ministryController.fetchTvLink();
           await ministryController.fetchRadios();
           await ministryController.fetchsocialsList();
@@ -271,8 +273,11 @@ class HomeScreen extends StatelessWidget {
                 size: 22,
               ),
               onPressed: () {
+                final storeUrl = defaultTargetPlatform == TargetPlatform.iOS
+                    ? 'https://apps.apple.com/app/id6808215408'
+                    : 'https://play.google.com/store/apps/details?id=com.indexhosting.arise_and_shine';
                 Share.share(
-                  'Check out Arise & Shine App using: https://play.google.com/store/apps/details?id=com.indexhosting.arise_and_shine',
+                  'Check out Arise & Shine App using: $storeUrl',
                 );
               },
             ),
